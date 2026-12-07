@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <title>VCare</title>
+
+    <!-- ================= ANIMATIONS ================= -->
+    <style>
+      @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+      /* Arrow goes forward, exits right, re-enters from left */
+      @keyframes arrowForward {
+        0%   { transform: translateX(0); opacity: 1; }
+        49%  { transform: translateX(14px); opacity: 0; }
+        50%  { transform: translateX(-14px); opacity: 0; }
+        100% { transform: translateX(0); opacity: 1; }
+      }
+
+      @keyframes arrow-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+
+      .up_arw:hover img { animation: arrowForward 0.5s ease forwards; }
+
+      @media (max-width: 767px) {
+        .up_arw:hover { background-color: #003b8b !important; border-color: #062c65 !important; }
+      }
+
+      @keyframes reviewsUp   { from { transform: translateY(0); }    to { transform: translateY(-50%); } }
+      @keyframes reviewsDown { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+
+      /* Fade top & bottom edges */
+      .reviews-mask {
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+      }
+
+      @media (prefers-reduced-motion: reduce) { .review-track { animation: none !important; } }
+    </style>
+  </head>
+
+  <body class="m-0 bg-[#f8f6f1] font-sans">
+
+    <!-- ================= HEADER ================= -->
+    <header class="flex h-[85px] w-full items-center bg-[#f8f6f1] px-[4%]">
+      <div class="mx-auto flex w-full max-w-[1400px] items-center justify-between">
+        <a href="/" class="block">
+          <img src="./src/images/vcarelogo.svg" alt="VCare" class="block h-auto w-[78px]" />
+        </a>
+
+        <nav class="flex h-[48px] w-[815px] items-center rounded-[12px] bg-white px-[10px] shadow-[0_2px_12px_rgba(0,0,0,0.08)] max-[900px]:hidden">
+          <a href="#results" class="px-[18px]"><h6>Results</h6></a>
+          <a href="#services" class="px-[18px]"><h6>Services</h6></a>
+          <a href="#tricky-cases" class="px-[18px]"><h6>Tricky Cases</h6></a>
+          <a href="#clinic-inside" class="px-[18px]"><h6>Clinic Inside</h6></a>
+          <a href="#doctors" class="px-[18px]"><h6>Our Doctors</h6></a>
+          <a href="#testimonials" class="px-[18px]"><h6>Testimonials</h6></a>
+          <a href="#reviews" class="px-[18px]"><h6>Reviews</h6></a>
+          <a href="#faqs" class="px-[18px]"><h6>FAQs</h6></a>
+        </nav>
+
+        <a href="#" class="justify-between flex h-[44px] w-[240px] items-center gap-3 rounded-[6px] bg-[#062c65] px-[17px] py-[11px] no-underline transition-colors duration-200">
+        <p class="!m-0 !text-white">Book Free Consultation</p>
+        <span class="flex h-[20px] w-[20px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-[#b5d214]">
+          <img src="./src/images/leftarrw.svg" alt="" />
+        </span>
+      </a>
+      </div>
+    </header>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="mt-24 w-full items-center justify-center">
+      <div class="mx-auto flex w-full items-center justify-center gap-4 text-[18px] font-normal leading-[24px] text-[#1A1A1A]">
+        <p>23 Years of Experience</p>
+        <p class="h-5 w-px bg-[#000000]"></p>
+        <p>Google Reviews 4.8</p>
+        <p class="h-5 w-px bg-[#000000]"></p>
+        <p>Based on 71000+ Google reviews</p>
+      </div>
+
+      <h1 class="mt-4">
+        India’s most advanced Hair Transplantation
+        <br />
+        <span class="text-[#808080]">AFT 2.0 Technology is now in your city.</span>
+      </h1>
+    </section>
+
+    <!-- ================= AUTOMATIC CAROUSEL ================= -->
+    <div class="relative mt-16 w-full overflow-hidden rounded-t-[44px]">
+      <div id="carousel-track" class="flex transition-transform duration-700 ease-in-out">
+        <div class="min-w-full shrink-0">
+          <img src="https://placehold.co/1568x652?text=1568*652" alt="Slide 1" class="block h-auto w-full" />
+        </div>
+
+        <div class="min-w-full shrink-0">
+          <img src="https://placehold.co/1568x652?text=1568*652" alt="Slide 2" class="block h-auto w-full" />
+        </div>
+
+        <div class="min-w-full shrink-0">
+          <img src="https://placehold.co/1568x652?text=1568*652" alt="Slide 3" class="block h-auto w-full" />
+        </div>
+
+      </div>
+      <div id="dots" class="absolute bottom-4 left-1/2 z-30 flex -translate-x-1/2 gap-2"></div>
+    </div>
+
+    <!-- ================= RUNNING TEXT ================= -->
+    <div class="w-full overflow-hidden rounded-b-[24px] bg-[#10294A] py-3">
+      <div class="flex w-max whitespace-nowrap [animation:marquee_25s_linear_infinite]">
+        <!-- FIRST SET -->
+        <div class="flex items-center">          <span class="px-3 text-sm text-white">Led by Experienced Surgeons</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Advanced Hair Restoration Techniques</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">High Graft Survival Rate</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Rapid Regrowth Technology</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Complete Patient Care</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Fully Equipped OT Setups</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">85+ Clinics Across India</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">23+ Years of Trusted Hair & Skin Expertise </span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Expert Medical Team</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Evidence-Based Protocols</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">FDA-Approved Technologies</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Personalized Treatment Plans</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Safe Surgical & Non-Surgical Solutions</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Continuous Care & Follow-Ups</span>
+        </div>
+        <!-- DUPLICATE FOR SEAMLESS LOOP -->
+        <div class="flex items-center"> 
+           <span class="text-[#B5D214]">✦</span>         
+          <span class="px-3 text-sm text-white">Led by Experienced Surgeons</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Advanced Hair Restoration Techniques</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">High Graft Survival Rate</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Rapid Regrowth Technology</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Complete Patient Care</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Fully Equipped OT Setups</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">85+ Clinics Across India</span>
+            <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">23+ Years of Trusted Hair & Skin Expertise </span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Expert Medical Team</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Evidence-Based Protocols</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">FDA-Approved Technologies</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Personalized Treatment Plans</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Safe Surgical & Non-Surgical Solutions</span>
+          <span class="text-[#B5D214]">✦</span>
+          <span class="px-3 text-sm text-white">Continuous Care & Follow-Ups</span>
+        </div>
+      </div>
+    </div>
+
+<!-- ================= WE REWRITE EVERY HAIR FALL STORY ================= -->
+<section id="results" class="swiper-section bg-[#F8F6F1] py-10 md:py-14">
+  <div class="mx-auto w-full max-w-[1568px] px-5 md:px-6">
+
+    <div class="mb-8">
+      <h2 class="text-center text-[32px] font-medium leading-[1.2] text-[#0D0D0D] md:text-[42px]">We Rewrite Every Hair Fall Story</h2>
+    </div>
+
+    <!-- Swiper (own instance) -->
+    <div class="swiper hairFallSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Arrows (inside this section only) -->
+    <div class="mt-6 flex justify-center gap-4">
+      <button type="button" class="hairFallPrev flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[#777] bg-transparent transition hover:bg-white" aria-label="Previous">
+        <img src="./src/images/rgtarrow.svg" alt="" />
+      </button>
+      <button type="button" class="hairFallNext flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[#777] bg-transparent transition hover:bg-white" aria-label="Next">
+        <img src="./src/images/leftarrow.svg" alt="" />
+      </button>
+    </div>
+
+    <a href="#" class="mx-auto mt-8 justify-center flex h-[44px] w-[240px] items-center gap-3 rounded-[6px] bg-[#062c65] px-[17px] py-[11px] no-underline transition-colors duration-200">
+        <p class="!m-0 !text-white">Book Free Consultation</p>
+        <span class="flex h-[20px] w-[20px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-[#b5d214]">
+          <img src="./src/images/leftarrw.svg" alt="" />
+        </span>
+      </a>
+
+  </div>
+</section>
+
+    <!-- ================= SERVICES ================= -->
+    <section id="services" class="px-5 py-8 md:px-10 md:py-12">
+      <div class="mx-auto mb-8">
+        <h2 class="text-center text-[30px] font-medium leading-[1.2] text-[#0D0D0D] md:text-[42px]">
+          Services we provide  
+        </h2>
+      </div>
+
+      <div class="mx-auto mt-5 grid max-w-[1218px] grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+        <!-- CARD 1 -->
+        <div class="min-h-[604px] rounded-[12px] border border-[#8B9A00] bg-white/40 p-[18px] shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+          <div class="mb-4 inline-flex rounded-full bg-[#879900] px-[13px] py-[7px] text-[11px] font-medium text-white">Most Advanced</div>
+
+          <h4 class="mb-3 border-b border-[#d8d8d8] pb-3">AFT 2.0®<br />Hair Transplantation</h4>
+
+          <p>AFT 2.0® (Activated Follicular Transplantation) is VCare’s advanced hair transplantation technology, designed to optimise every critical stage of the transplant journey—from graft preservation and follicular activation to precision DHI implantation and comprehensive post-treatment care.</p>
+
+          <p class="pt-4">By combining advanced graft-handling techniques with precision implantation and structured postcare support, AFT 2.0® is designed to help protect graft viability, minimise follicular damage, support faster healing, and create the right conditions for healthy hair growth.</p>
+
+          <p class="mb-5 pt-4">Designed for Better Transplant Outcomes:</p>
+
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F0F3B8] text-[18px] text-[#7C8500]">
+                <img src="./src/images/Upto95 (1).svg" alt="" />
+              </div>
+              <div>
+                <p class="m-0 text-[13px] font-medium text-[#282525]">Up to 95%</p>
+                <span class="text-[10px] text-[#888]">Graft Survival Support</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F0F3B8] text-[19px] text-[#7C8500]">
+                <img src="./src/images/35 Faster.svg" alt="" />
+              </div>
+              <div>
+                <p class="m-0 text-[13px] font-medium text-[#282525]">35% Faster</p>
+                <span class="text-[10px] text-[#888]">Healing &amp; Recovery Support</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F0F3B8] text-[18px] text-[#7C8500]">
+                <img src="./src/images/Long-Term.svg" alt="" />
+              </div>
+              <div>
+                <p class="m-0 text-[13px] font-medium text-[#282525]">Long-Term</p>
+                <span class="text-[10px] text-[#888]">Hair Regrowth Support</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F0F3B8] text-[18px] text-[#7C8500]">
+                <img src="./src/images/Personalised.svg" alt="" />
+              </div>
+              <div>
+                <p class="m-0 text-[13px] font-medium text-[#282525]">Personalised</p>
+                <span class="text-[10px] text-[#888]">Hairline Design</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F0F3B8] text-[18px] text-[#7C8500]">
+                <img src="./src/images/Minimal.svg" alt="" />
+              </div>
+              <div>
+                <p class="m-0 text-[13px] font-medium text-[#282525]">Minimal</p>
+                <span class="text-[10px] text-[#888]">Visible Scarring</span>
+              </div>
+            </div>
+            <p class="pt-4">From graft preservation to final regrowth, AFT 2.0® brings every step together for a more precise, personalised, and aesthetically focused hair restoration experience</p>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="mt-[51px] min-h-[604px] rounded-[12px] border border-[#D5CCCC] bg-white/40 p-[18px]">
+          <h4 class="mb-3 border-b border-[#d8d8d8] pb-3">FUE<br />Hair Transplantation</h4>
+
+          <p class="pt-4">FUE (Follicular Unit Extraction) Hair Transplantation is a blend of clinical expertise that delivers maximum density, natural hairlines, and long-term results. FUE Hair Transplantation is already recognized as a gold standard in hair transplants for its minimally invasive, scar-free, and highly effective approach.</p>
+
+          <div class="space-y-3 mt-4">
+            <div class="flex items-center gap-3">
+              <div class="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F5E7E0] text-[18px] text-[#927E72]">
+                <img src="./src/images/Minimal1.svg" alt="" />
+              </div>
+              <div>
+                <p class="m-0 text-[13px] font-medium text-[#282525]">Minimal</p>
+                <span class="text-[10px] text-[#888]">Visible Scarring</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F5E7E0] text-[18px] text-[#927E72]">
+                <img src="./src/images/Personalised.svg" alt="" />
+              </div>
+              <div>
+                <p class="m-0 text-[13px] font-medium text-[#282525]">Optimised Donor</p>
+                <span class="text-[10px] text-[#888]">Graft Utilisation</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F5E7E0] text-[18px] text-[#927E72]">
+                <img src="./src/images/Optimised Donor1.svg" alt="" />
+              </div>
+              <div>
+                <p class="m-0 text-[13px] font-medium text-[#282525]">Personalised</p>
+                <span class="text-[10px] text-[#888]">Hairline Design</span>
+              </div>
+            </div>
+          </div>
+          <p class="mb-7 pt-4">Performed exclusively by expert hair transplant surgeons, our advanced protocol promises a lifetime of confidence without pain, stitches, and long recovery periods.</p>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="mt-[51px] min-h-[604px] rounded-[12px] border border-[#D5CCCC] bg-white/40 p-[18px]">
+          <h4 class="mb-3 border-b border-[#d8d8d8] pb-3">Beard and Moustache<br />Hair Transplantation</h4>
+
+          <p class="pt-4">VCare’s Beard &amp; Moustache Hair Transplantation is designed to restore density, definition and coverage across sparse or uneven facial hair areas. Healthy donor follicles are strategically implanted across the beard, jawline, cheeks, moustache and sideburns based on individual facial structure and existing hair growth.</p>
+
+          <div class="space-y-3 mt-4">
+            <div class="flex items-center gap-3">
+              <div class="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F5E7E0] text-[18px] text-[#927E72]">
+                <img src="./src/images/Natural-Looking.svg" alt="" />
+              </div>
+              <div>
+                <p class="m-0 text-[13px] font-medium text-[#282525]">Natural-Looking</p>
+                <span class="text-[10px] text-[#888]">Density</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F5E7E0] text-[18px] text-[#927E72]">
+                <img src="./src/images/Customised.svg" alt="" />
+              </div>
+              <div>
+                <p class="m-0 text-[13px] font-medium text-[#282525]">Customised</p>
+                <span class="text-[10px] text-[#888]">Beard &amp; Moustache Design</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F5E7E0] text-[18px] text-[#927E72]">
+                <img src="./src/images/Precise.svg" alt="" />
+              </div>
+              <div>
+                <p class="m-0 text-[13px] font-medium text-[#282525]">Precise</p>
+                <span class="text-[10px] text-[#888]">Graft Placement</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F5E7E0] text-[18px] text-[#927E72]">
+                <img src="./src/images/Improved1.svg" alt="" />
+              </div>
+              <div>
+                <p class="m-0 text-[13px] font-medium text-[#282525]">Improved</p>
+                <span class="text-[10px] text-[#888]">Coverage</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="mb-7 pt-4">The procedure recreates natural facial hair growth patterns for a fuller, well-defined and naturally blended beard and moustache.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TRICKY CASES ================= -->
+    <section id="tricky-cases" class="mx-auto px-5 py-10 md:px-6 md:py-16  w-full max-w-[1568px]  ">
+      <h2 class="mb-8 text-[clamp(26px,4vw,44px)] font-medium md:mb-12">Tricky Cases</h2>
+
+      <div class="grid grid-cols-1 gap-y-10 md:grid-cols-12 md:gap-x-6 md:gap-y-14">
+
+    <article class="col-span-full grid grid-cols-1 items-center gap-6 md:grid-cols-12">
+      <div class="order-2 md:order-none md:col-span-5">
+        <h4 class="mb-1.5 text-[16px] font-medium">Hair Transplant at age 71? A Carefully Managed Case</h4>
+        <span class="mt-2 block !text-[13px] text-[#808080]">Age 71 | Hypertension | Challenging Donor Area</span>
+        <p class="mt-4 text-[13px] leading-[1.5] md:text-[12px]">
+          And still, our patient chose to take the step towards restoring his hair.
+          Our doctors performed a successful hair transplant at VCare after careful medical evaluation and pre-surgical optimisation.
+          Despite age and health considerations, our patient remained confident and committed throughout the process. With thorough pre-operative follow-ups, close collaboration with the anesthesia team, and meticulous surgical planning, in just 3.5 hours, the procedure was successfully completed.
+          Thinking you're “too old” for a hair transplant?
+          His story might change your mind.
+          <br /><br />
+          It’s Never Too Late to Explore Hair Restoration!
+        </p>
+      </div>
+      <div class="order-1 aspect-[639/369] w-full overflow-hidden rounded-[14px] bg-[#fcf1ee] md:order-none md:col-span-6 md:col-start-7">
+        <img src="https://placehold.co/639x369?text=639*369" alt="Suman Pandit hair transplant result" class="h-full w-full object-cover" />
+      </div>
+    </article>
+
+    <article class="col-span-full grid grid-cols-1 items-center gap-6 md:grid-cols-12">
+      <div class="aspect-[639/406] w-full overflow-hidden rounded-[14px] bg-[#fcf1ee] md:col-span-6">
+        <img src="https://placehold.co/639x406?text=639*406" alt="Abhir Vasu hair transplant result" class="h-full w-full object-cover" />
+      </div>
+      <div class="md:col-span-5 md:col-start-8">
+        <h4 class="text-[16px] font-medium">Hair Transplant Implantation—While Sitting?</h4>
+        <span class="mt-1 block !text-[13px] text-[#808080]">Age 53 | Hypertension | Severe Obesity</span>
+        <p class="mt-4 text-[13px] leading-[1.5] md:text-[12px]">
+          A 53-year-old patient from Andaman, with hypertension and severe obesity, came to VCare for a hair transplant with one specific concern—he was uncomfortable lying flat during the implantation stage and wanted the procedure performed while seated.
+          After a thorough medical assessment, discussion of the associated considerations and careful planning, our doctors adapted the implantation approach to his individual situation.
+          The entire implantation stage was completed in a seated position, with close monitoring throughout.
+        </p>
+        <p>Closing: A challenging situation. A carefully planned approach. A successfully managed case.</p>
+        <a href="#" class="up_arw group overflow-hidden border border-[#062c65] max-w-full mt-4 justify-between flex h-[44px] w-[240px] items-center gap-3 rounded-[6px] bg-[#062c65] px-[17px] py-[11px] no-underline transition-colors duration-200">
+        <p class="!m-0 !text-white">Book Free Consultation</p>
+        <span class="flex h-[20px] w-[20px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-[#b5d214]">
+          <img src="./src/images/leftarrw.svg" alt="" />
+        </span>
+      </a>
+      </div>
+    </article>
+    </section>
+
+     <section id="testimonials" class="swiper-section bg-[#F8F6F1] py-10 md:py-14">
+  <div class="mx-auto w-full max-w-[1568px] px-5 md:px-6">
+
+    <div class="mb-8">
+      <h2 class="text-center text-[32px] font-medium leading-[1.2] text-[#0D0D0D] md:text-[42px]">Client Testimonials Story</h2>
+    </div>
+
+    <!-- Swiper (own instance) -->
+    <div class="swiper hairFallSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Arrows (inside this section only) -->
+    <div class="mt-6 flex justify-center gap-4">
+      <button type="button" class="hairFallPrev flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[#777] bg-transparent transition hover:bg-white" aria-label="Previous">
+        <img src="./src/images/rgtarrow.svg" alt="" />
+      </button>
+      <button type="button" class="hairFallNext flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[#777] bg-transparent transition hover:bg-white" aria-label="Next">
+        <img src="./src/images/leftarrow.svg" alt="" />
+      </button>
+    </div>
+
+    <a href="#" class="mx-auto mt-8 justify-center flex h-[44px] w-[240px] items-center gap-3 rounded-[6px] bg-[#062c65] px-[17px] py-[11px] no-underline transition-colors duration-200">
+        <p class="!m-0 !text-white">Book Free Consultation</p>
+        <span class="flex h-[20px] w-[20px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-[#b5d214]">
+          <img src="./src/images/leftarrw.svg" alt="" />
+        </span>
+      </a>
+
+  </div>
+</section>
+
+
+    <section class="mx-auto w-full max-w-[1568px] px-5 md:px-6">
+    <article class="col-span-full grid grid-cols-1 items-center gap-6 md:grid-cols-12">
+      <div class="order-2 md:order-none md:col-span-5">
+        <h4 class="text-[22px] font-medium leading-[1.1] md:text-[28px]">From England to VCare for His Hair Transplant</h4>
+        <span class="mt-1 block !text-[13px] text-[#808080]">Age 67 | History of Angina &amp; a Cardiac Stent</span>
+        <p class="mt-4">
+          After researching hair transplant procedures and clinics, this 67-year-old patient from England chose VCare and travelled to India for his hair transplant.
+          Considering his cardiac history, our doctors conducted a detailed medical assessment and carefully planned his procedure based on his individual condition.
+          Following the hair transplant, he shared his satisfaction with the treatment, care and hospitality at VCare before returning to England.
+          He did his research. He chose VCare. He returned home satisfied with his hair transplant experience.
+        </p>
+        <a href="#" class="up_arw group overflow-hidden border border-[#062c65] max-w-full mt-4 justify-between flex h-[44px] w-[240px] items-center gap-3 rounded-[6px] bg-[#062c65] px-[17px] py-[11px] no-underline transition-colors duration-200">
+        <p class="!m-0 !text-white">Book Free Consultation</p>
+        <span class="flex h-[20px] w-[20px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-[#b5d214]">
+          <img src="./src/images/leftarrw.svg" alt="" />
+        </span>
+      </a>
+      </div>
+      <div class="order-1 md:order-none md:col-span-6 md:col-start-7 grid aspect-[639/369] w-full place-items-center overflow-hidden rounded-[14px] bg-[#fcf1ee] text-center text-sm font-medium">
+        <span>Video</span>
+      </div>
+    </article>
+    
+
+
+    
+ 
+
+
+  
+   
+  <!-- Container -->
+  <div class="mx-auto w-full max-w-[1568px] px-5 md:px-6">
+
+    <div class="grid grid-cols-1 gap-10">
+
+      <!-- Article 1 -->
+      <article class="col-span-full grid grid-cols-1 items-center gap-6 md:grid-cols-12 mt-12">
+        <div class="order-1 grid aspect-[639/369] w-full place-items-center overflow-hidden rounded-[14px] bg-[#fcf1ee] text-center text-sm font-medium md:col-span-6 md:col-start-1">
+          <span>Video</span>
+        </div>
+
+        <div class="order-2 min-w-0 md:col-span-5 md:col-start-8 ">
+          <h4 class="text-[22px] font-medium leading-[1.1] md:text-[28px]">
+            One Year After His First Hair Transplant, He Returned for His Second
+          </h4>
+
+          <span class="mt-1 block !text-[13px] text-[#808080]">
+            Age 50 | Diabetes &amp; Peripheral Neuropathy
+          </span>
+
+          <p class="mt-4">
+            Mr. Venkat Raj, 50, approached VCare for hair transplantation with a medical history of diabetes and peripheral neuropathy, both of which were being managed with medication.
+            As these existing health conditions required additional consideration, our doctors carried out a detailed medical evaluation before planning his hair transplant. Based on his health status and individual hair restoration needs, he underwent his first procedure at VCare.
+            One year later, pleased with his hair transplant results and overall treatment experience, Mr. Venkat Raj returned for his second hair transplant session.
+          </p>
+
+          <a href="#" class="up_arw group mt-4 flex h-[44px] w-[240px] max-w-full items-center justify-between gap-3 overflow-hidden rounded-[6px] border border-[#062c65] bg-[#062c65] px-[17px] py-[11px] no-underline transition-colors duration-200">
+            <p class="!m-0 !text-white">Book Free Consultation</p>
+            <span class="flex h-[20px] w-[20px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-[#b5d214]">
+              <img src="./src/images/leftarrw.svg" alt="" />
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Article 2 -->
+      <article class="col-span-full grid grid-cols-1 items-center gap-6 md:grid-cols-12 mt-12">
+        <div class="order-2 min-w-0 md:order-1 md:col-span-5 md:col-start-1">
+          <h4 class="text-[22px] font-medium leading-[1.1] md:text-[28px]">
+            Sivachandran
+          </h4>
+
+          <span class="mt-1 block !text-[13px] text-[#808080]">
+            History of Head Injury | Neurological Evaluation Before Hair Transplant
+          </span>
+
+          <p class="mt-4">
+            The patient approached VCare for hair transplantation with a history of a major road traffic accident in 2013, which had resulted in a head injury and loss of consciousness for approximately two days. He had received neurosurgical care and was on medication for around six months. He also reported a history of one seizure episode during childhood.
+            Considering his neurological history, our doctors recommended an EEG and specialist neurology evaluation before planning the hair transplant. The procedure was taken forward only after neurological assessment and medical clearance.
+            Following the necessary evaluation and clearance, the patient underwent his hair transplant at VCare last month. The procedure was completed successfully without any reported complications.
+          </p>
+
+          <a href="#" class="up_arw group mt-4 flex h-[44px] w-[240px] max-w-full items-center justify-between gap-3 overflow-hidden rounded-[6px] border border-[#062c65] bg-[#062c65] px-[17px] py-[11px] no-underline transition-colors duration-200">
+            <p class="!m-0 !text-white">Book Free Consultation</p>
+            <span class="flex h-[20px] w-[20px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-[#b5d214]">
+              <img src="./src/images/leftarrw.svg" alt="" />
+            </span>
+          </a>
+        </div>
+
+        <div class="order-1 grid aspect-[639/369] w-full place-items-center overflow-hidden rounded-[14px] bg-[#fcf1ee] text-center text-sm font-medium md:order-2 md:col-span-6 md:col-start-7">
+          <span>Video</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+    <!-- ================= COMPARISON TABLE ================= -->
+    <section class="relative overflow-hidden px-4 py-12 sm:px-8 lg:px-12">
+      <div class="relative mx-auto max-w-[74%] rounded-[14px] px-4 py-8 sm:px-6 sm:py-9 lg:px-10">
+        <h2 class="mb-4 text-center">Lorem ipsum dolor sit</h2>
+
+        <div class="mt-4 overflow-hidden rounded-[12px] border border-[#d9cecc]">
+          <table class="h-[502px] w-full table-fixed border-collapse text-center">
+            <thead>
+              <tr class="h-[62px]">
+                <th class="border-b border-[#d9cecc] px-2"><h4 class="!text-[18px]">Conventional Hair Transplant</h4></th>
+                <th class="border-b border-[#d9cecc] bg-[#1b6db5] px-2"><h4 class="!text-[#fff] !text-[18px]">AFT 2.0® Advantage</h4></th>
+                
+              </tr>
+            </thead>
+            <tbody>
+          <tr class="h-[62px]">
+            <td class="border-b border-[#d9cecc] px-2 text-[10px] text-[#403737]"><p>Risk of graft dehydration during storage</p></td>
+            <td class="border-b border-[#d9cecc] bg-[#1b6db5] px-2 text-[10px]"><p class="!text-white">Advanced Preservation → Supports 95% Graft Viability</p></td>
+            
+          </tr>
+          <tr class="h-[62px]">
+            <td class="border-b border-[#d9cecc] px-2 text-[10px] text-[#403737]"><p>More handling can stress delicate grafts</p></td>
+            <td class="border-b border-[#d9cecc] bg-[#1b6db5] px-2 text-[10px]"><p class="!text-white">Controlled Handling → Helps Protect Follicles from damage</p></td>
+            
+          </tr>
+          <tr class="h-[62px]">
+            <td class="border-b border-[#d9cecc] px-2 text-[10px] text-[#403737]"><p>Standard graft implantation</p></td>
+            <td class="border-b border-[#d9cecc] bg-[#1b6db5] px-2 text-[10px]"><p class="!text-white">Precision DHI technique with Choi Implanters  → Supports Placement  Natural-Looking hair density.</p></td>
+          
+          </tr>
+          <tr class="h-[62px]">
+            <td class="border-b border-[#d9cecc] px-2 text-[10px] text-[#403737]"><p>Hair growth depends on graft survival and response</p></td>
+            <td class="border-b border-[#d9cecc] bg-[#1b6db5] px-2 text-[10px]"><p class="!text-white">Follicular Activation → Supports Graft Survival  & Faster Hair Regrowth</p></td>
+           
+          </tr>
+          <tr class="h-[62px]">
+            <td class="border-b border-[#d9cecc] px-2 text-[10px] text-[#403737]"><p>Standard recovery</p></td>
+            <td class="border-b border-[#d9cecc] bg-[#1b6db5] px-2 text-[10px]"><p class="!text-white">Advanced Recovery Support → Supports Faster Healing </p></td>
+          </tr>
+          <tr class="h-[62px]">
+            <td class="border-b border-[#d9cecc] px-2 text-[10px] text-[#403737]"><p>Routine donor-area aftercare</p></td>
+            <td class="border-b border-[#d9cecc] bg-[#1b6db5] px-2 text-[10px]"><p class="!text-white">Donor Enrichment → Supports Donor-Area Recovery</p></td>
+          </tr>
+          <tr class="h-[62px]">
+            <td class="border-b border-[#d9cecc] px-2 text-[10px] text-[#403737]"><p>Focus primarily on transplantation</p></td>
+            <td class="border-b border-[#d9cecc] bg-[#1b6db5] px-2 text-[10px]"><p class="!text-white">Complete Hair Restoration Approach</p></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <a href="#" class="mx-auto mt-8 justify-center flex h-[44px] w-[240px] items-center gap-3 rounded-[6px] bg-[#062c65] px-[17px] py-[11px] no-underline transition-colors duration-200">
+        <p class="!m-0 !text-white">Book Free Consultation</p>
+        <span class="flex h-[20px] w-[20px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-[#b5d214]">
+          <img src="./src/images/leftarrw.svg" alt="" />
+        </span>
+      </a>
+      </div>
+    </section>
+
+    <!-- ================= DOCTOR VIDEO (nav: Clinic Inside) ================= -->
+    <section id="clinic-inside" class="relative overflow-hidden px-4 py-12 sm:px-8 lg:px-12">
+  <div class="mx-auto w-full max-w-[1568px]">
+
+    <!-- Heading -->
+    <h2 class="mb-6 text-center text-[28px] font-medium md:text-[36px]">
+      Doctor Video on AFT 2.0
+    </h2>
+
+    <!-- Single Large YouTube Video -->
+    <div class="mx-auto w-full max-w-[1100px] overflow-hidden rounded-[14px]">
+      <div class="relative aspect-video w-full">
+        <iframe
+          class="absolute inset-0 h-full w-full"
+          src="https://www.youtube.com/embed/RZCbK6zcLJk"
+          title="Doctor Video on AFT 2.0"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- ================= CLIENT VIDEOS ================= -->
+<section id="testimonials" class="swiper-section bg-[#F8F6F1] py-10 md:py-14">
+  <div class="mx-auto w-full max-w-[1568px] px-5 md:px-6">
+
+    <div class="mb-8">
+      <h2 class="text-center text-[32px] font-medium leading-[1.2] text-[#0D0D0D] md:text-[42px]">NABH Certification</h2>
+      <p class="text-center mt-4">Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. <br> Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et </p>
+    </div>
+
+    <!-- Swiper (own instance) -->
+    <div class="swiper hairFallSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Arrows (inside this section only) -->
+    <div class="mt-6 flex justify-center gap-4">
+      <button type="button" class="hairFallPrev flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[#777] bg-transparent transition hover:bg-white" aria-label="Previous">
+        <img src="./src/images/rgtarrow.svg" alt="" />
+      </button>
+      <button type="button" class="hairFallNext flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[#777] bg-transparent transition hover:bg-white" aria-label="Next">
+        <img src="./src/images/leftarrow.svg" alt="" />
+      </button>
+    </div>
+
+    <a href="#" class="mx-auto mt-8 justify-center flex h-[44px] w-[240px] items-center gap-3 rounded-[6px] bg-[#062c65] px-[17px] py-[11px] no-underline transition-colors duration-200">
+        <p class="!m-0 !text-white">Book Free Consultation</p>
+        <span class="flex h-[20px] w-[20px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-[#b5d214]">
+          <img src="./src/images/leftarrw.svg" alt="" />
+        </span>
+      </a>
+
+  </div>
+</section>
+
+
+<!-- ================= DOCTOR PANELS ================= -->
+<!-- data-slides = how many cards show on desktop (read by the Swiper script) -->
+<section id="doctors" data-slides="4" class="swiper-section bg-[#0A2947] py-10 md:py-14">
+  <div class="mx-auto w-full max-w-[1568px] px-5 md:px-6">
+
+    <h2 class="mb-8 text-center text-[32px] font-medium leading-[1.2] !text-white md:text-[42px]">
+      Doctor Panels
+    </h2>
+
+    <div class="swiper hairFallSwiper">
+      <div class="swiper-wrapper">
+
+        <!-- Doctor card (repeat for each doctor) -->
+        <div class="swiper-slide">
+          <div class="relative aspect-[187/229] w-full overflow-hidden rounded-[12px] bg-[#FFF3F2]">
+            <img
+              src="/src/images/doct1.jpeg"
+              alt="Dr. Nivita Gir"
+              class="h-full w-full object-cover object-top"
+            />
+            <!-- Fading info bar -->
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/80 to-transparent px-3 pb-3 pt-10">
+              <h4 class="m-0 !pl-[9px]">Nivita Gir</h4>
+              <p class="m-0 mt-0.5 !pl-[9px] !text-[#879900]">Senior Hair Transplant Surgeon</p>
+              <p class="m-0 mt-1 flex !text-start">
+                <img src="./src/images/experience.svg" alt="" class="h-3 w-3" />
+                8+ Years of experience
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="relative aspect-[187/229] w-full overflow-hidden rounded-[12px] bg-[#FFF3F2]">
+            <img src="./src/images/doct2.jpeg" alt="Dr. Nivita Gir" class="h-full w-full object-cover object-top" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/80 to-transparent px-3 pb-3 pt-10">
+               <h4 class="m-0 !pl-[9px]">Nivita Gir</h4>
+              <p class="m-0 mt-0.5 !pl-[9px] !text-[#879900]">Senior Hair Transplant Surgeon</p>
+              <p class="m-0 mt-1 flex !text-start">
+                <img src="./src/images/experience.svg" alt="" class="h-3 w-3" />
+                8+ Years of experience
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="relative aspect-[187/229] w-full overflow-hidden rounded-[12px] bg-[#FFF3F2]">
+            <img src="./src/images/doc3.jpeg" alt="Dr. Nivita Gir" class="h-full w-full object-cover object-top" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/99 to-transparent px-3 pb-3 pt-10">
+              <h4 class="m-0 !pl-[9px]">Nivita Gir</h4>
+              <p class="m-0 mt-0.5 !pl-[9px] !text-[#879900]">Senior Hair Transplant Surgeon</p>
+              <p class="m-0 mt-1 flex !text-start">
+                <img src="./src/images/experience.svg" alt="" class="h-3 w-3" />
+                8+ Years of experience
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="relative aspect-[187/229] w-full overflow-hidden rounded-[12px] bg-[#FFF3F2]">
+            <img src="/src/images/doc4.jpeg" alt="Dr. Nivita Gir" class="h-full w-full object-cover object-top" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/80 to-transparent px-3 pb-3 pt-10">
+              <h4 class="m-0 !pl-[9px]">Nivita Gir</h4>
+              <p class="m-0 mt-0.5 !pl-[9px] !text-[#879900]">Senior Hair Transplant Surgeon</p>
+              <p class="m-0 mt-1 flex !text-start">
+                <img src="./src/images/experience.svg" alt="" class="h-3 w-3" />
+                8+ Years of experience
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Arrows -->
+    <div class="mt-6 flex justify-center gap-4">
+      <button type="button" class="hairFallPrev flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[#777] bg-transparent transition hover:bg-white" aria-label="Previous">
+        <img src="./src/images/rgtarrow.svg" alt="" />
+      </button>
+      <button type="button" class="hairFallNext flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[#777] bg-transparent transition hover:bg-white" aria-label="Next">
+        <img src="./src/images/leftarrow.svg" alt="" />
+      </button>
+    </div>
+
+    <a href="#" class="mx-auto mt-8 justify-center flex h-[44px] w-[240px] items-center gap-3 rounded-[6px] bg-[#ffff] px-[17px] py-[11px] no-underline transition-colors duration-200">
+        <p class="!m-0 !text-[#062c65]">Book Free Consultation</p>
+        <span class="flex h-[20px] w-[20px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-[#b5d214]">
+          <img src="./src/images/leftarrw.svg" alt="" />
+        </span>
+      </a>
+
+  </div>
+</section>
+
+
+
+
+<!-- ================= CLIENT VIDEOS ================= -->
+<section id="client-videos-2" class="swiper-section bg-[#F8F6F1] py-10 md:py-14">
+  <div class="mx-auto w-full max-w-[1568px] px-5 md:px-6">
+
+    <div class="mb-8">
+      <h2 class="text-center text-[32px] font-medium leading-[1.2] text-[#0D0D0D] md:text-[42px]">Client Videos</h2>
+    </div>
+
+    <!-- Swiper (own instance) -->
+    <div class="swiper hairFallSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white">
+            <img src="https://placehold.co/506x340?text=506*340" alt="Hair fall treatment" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Arrows (inside this section only) -->
+    <div class="mt-6 flex justify-center gap-4">
+      <button type="button" class="hairFallPrev flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[#777] bg-transparent transition hover:bg-white" aria-label="Previous">
+        <img src="./src/images/rgtarrow.svg" alt="" />
+      </button>
+      <button type="button" class="hairFallNext flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[#777] bg-transparent transition hover:bg-white" aria-label="Next">
+        <img src="./src/images/leftarrow.svg" alt="" />
+      </button>
+    </div>
+
+    <a href="#" class="mx-auto mt-8 justify-center flex h-[44px] w-[240px] items-center gap-3 rounded-[6px] bg-[#062c65] px-[17px] py-[11px] no-underline transition-colors duration-200">
+        <p class="!m-0 !text-white">Book Free Consultation</p>
+        <span class="flex h-[20px] w-[20px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-[#b5d214]">
+          <img src="./src/images/leftarrw.svg" alt="" />
+        </span>
+      </a>
+
+  </div>
+</section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section id="reviews" class="bg-[#F8F6F1] py-14 md:py-20">
+      <h2 class="mb-10 text-center">Google Reviews</h2>
+      <img src="./src/images/startrating.svg" alt="Star rating" class="mx-auto block" />
+      <h5 class="mt-3 text-center">Based on 71000+ Google Reviews</h5>
+
+      <!-- "group" lets hover on the wrapper pause all columns -->
+      <div class="reviews-mask group mx-auto mt-20 grid h-[640px] max-w-[1100px] grid-cols-1 gap-5 overflow-hidden px-5 md:grid-cols-2 lg:grid-cols-3">
+        <!-- COLUMN 1 : UP -->
+    <div class="overflow-hidden">
+      <div class="review-track flex flex-col animate-[reviewsUp_40s_linear_infinite] group-hover:[animation-play-state:paused]">
+        <!-- Set A -->
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <!-- Set B (duplicate for seamless loop) -->
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]" aria-hidden="true">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]" aria-hidden="true">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]" aria-hidden="true">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]" aria-hidden="true">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+        <!-- COLUMN 2 : DOWN -->
+    <div class="hidden overflow-hidden md:block">
+      <div class="review-track flex flex-col animate-[reviewsDown_46s_linear_infinite] group-hover:[animation-play-state:paused]">
+        <!-- Set A -->
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <!-- Set B (duplicate for seamless loop) -->
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]" aria-hidden="true">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]" aria-hidden="true">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]" aria-hidden="true">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]" aria-hidden="true">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+        <!-- COLUMN 3 : UP -->
+    <div class="hidden overflow-hidden lg:block">
+      <div class="review-track flex flex-col animate-[reviewsUp_36s_linear_infinite] group-hover:[animation-play-state:paused]">
+        <!-- Set A -->
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <!-- Set B (duplicate for seamless loop) -->
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]" aria-hidden="true">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]" aria-hidden="true">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]" aria-hidden="true">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4 rounded-[12px] border border-[#E6E1D8] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.05)]" aria-hidden="true">
+          <p class="mb-6">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem. Nisl sit quis ac et arcu luctus eu sit pellentesque.
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="./src/images/review.svg" alt="Varun" class="h-[42px] w-[42px] rounded-full object-cover" />
+            <div>
+              <h6 class="m-0">Varun</h6>
+              <span class="text-[12px] text-[#666]">Madurai | Verified Review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faqs" class="bg-[#F8F6F1] px-5 py-10 md:py-20">
+      <h2 class="mb-8 text-center text-[24px] font-medium leading-[1.2] text-[#2A1710] sm:text-[28px] md:text-[36px]">Frequently Asked Questions</h2>
+      <div class="mx-auto flex w-full max-w-[737px] flex-col gap-[6px]">
+        <details name="faq" class="group rounded-[10px] border border-[#F3DFDA] bg-[#FDF1EF]/60 transition-colors duration-200 open:bg-white">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-3 py-[10px] [&::-webkit-details-marker]:hidden">
+            <h5>What is a hair transplant?</h5>
+            <svg class="h-4 w-4 shrink-0 transition-transform duration-300 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+          <p class="px-3 pb-3">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem.
+          </p>
+        </details>
+        <details name="faq" class="group rounded-[10px] border border-[#F3DFDA] bg-[#FDF1EF]/60 transition-colors duration-200 open:bg-white">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-3 py-[10px] [&::-webkit-details-marker]:hidden">
+            <h5>Is hair transplant permanent?</h5>
+            <svg class="h-4 w-4 shrink-0 transition-transform duration-300 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+          <p class="px-3 pb-3">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem.
+          </p>
+        </details>
+        <details name="faq" class="group rounded-[10px] border border-[#F3DFDA] bg-[#FDF1EF]/60 transition-colors duration-200 open:bg-white">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-3 py-[10px] [&::-webkit-details-marker]:hidden">
+            <h5>Who is eligible for a hair transplant?</h5>
+            <svg class="h-4 w-4 shrink-0 transition-transform duration-300 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+          <p class="px-3 pb-3">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem.
+          </p>
+        </details>
+        <details name="faq" class="group rounded-[10px] border border-[#F3DFDA] bg-[#FDF1EF]/60 transition-colors duration-200 open:bg-white">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-3 py-[10px] [&::-webkit-details-marker]:hidden">
+            <h5>Is hair transplant safe?</h5>
+            <svg class="h-4 w-4 shrink-0 transition-transform duration-300 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+          <p class="px-3 pb-3">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem.
+          </p>
+        </details>
+        <details name="faq" class="group rounded-[10px] border border-[#F3DFDA] bg-[#FDF1EF]/60 transition-colors duration-200 open:bg-white">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-3 py-[10px] [&::-webkit-details-marker]:hidden">
+            <h5>What is the cost of hair transplant in Karnataka?</h5>
+            <svg class="h-4 w-4 shrink-0 transition-transform duration-300 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+          <p class="px-3 pb-3">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem.
+          </p>
+        </details>
+        <details name="faq" class="group rounded-[10px] border border-[#F3DFDA] bg-[#FDF1EF]/60 transition-colors duration-200 open:bg-white">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-3 py-[10px] [&::-webkit-details-marker]:hidden">
+            <h5>How many grafts are needed for a hair transplant?</h5>
+            <svg class="h-4 w-4 shrink-0 transition-transform duration-300 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+          <p class="px-3 pb-3">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem.
+          </p>
+        </details>
+        <details name="faq" class="group rounded-[10px] border border-[#F3DFDA] bg-[#FDF1EF]/60 transition-colors duration-200 open:bg-white">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-3 py-[10px] [&::-webkit-details-marker]:hidden">
+            <h5>Are there any side effects of hair transplant?</h5>
+            <svg class="h-4 w-4 shrink-0 transition-transform duration-300 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+          <p class="px-3 pb-3">
+            Lorem ipsum dolor sit amet consectetur. Ac at nunc ornare libero auctor. Porttitor sed turpis odio erat gravida dui dui ut sem.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <div class="h-[73px] bg-[#0A2947]">
+      <h6 class="pt-6 text-center !text-[#ffff]">Copyrights © 2026 All Rights Reserved by VCare</h6>
+    </div>
+
+    <!-- ================= REACT ================= -->
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- ================= AUTOMATIC SLIDER SCRIPT ================= -->
+    <script>
+      const track = document.getElementById("carousel-track");
+      const slides = track.children;
+      const dotsContainer = document.getElementById("dots");
+      let currentIndex = 0;
+
+      for (let i = 0; i < slides.length; i++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("aria-label", "Go to slide " + (i + 1));
+        dot.className = "h-2 w-2 rounded-full bg-gray-400 transition-all duration-300";
+        dot.addEventListener("click", () => {
+          currentIndex = i;
+          updateCarousel();
+          resetAutoSlide();
+        });
+        dotsContainer.appendChild(dot);
+      }
+      const dots = dotsContainer.children;
+
+      function updateCarousel() {
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        for (let i = 0; i < dots.length; i++) {
+          dots[i].classList.remove("bg-gray-800");
+          dots[i].classList.add("bg-gray-400");
+        }
+        dots[currentIndex].classList.remove("bg-gray-400");
+        dots[currentIndex].classList.add("bg-gray-800");
+      }
+
+      function nextSlide() {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateCarousel();
+      }
+
+      let autoSlide = setInterval(nextSlide, 4000);
+      function resetAutoSlide() {
+        clearInterval(autoSlide);
+        autoSlide = setInterval(nextSlide, 4000);
+      }
+      updateCarousel();
+    </script>
+
+    <!-- ================= SWIPER (one separate instance per section) ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+      document.querySelectorAll(".swiper-section").forEach((section) => {
+        new Swiper(section.querySelector(".hairFallSwiper"), {
+          slidesPerView: 3,
+          spaceBetween: 24,
+          slidesPerGroup: 1,
+          navigation: {
+            nextEl: section.querySelector(".hairFallNext"),
+            prevEl: section.querySelector(".hairFallPrev"),
+          },
+          breakpoints: {
+            0:    { slidesPerView: 1,   spaceBetween: 16 },
+            640:  { slidesPerView: 1.5, spaceBetween: 20 },
+            768:  { slidesPerView: 2,   spaceBetween: 20 },
+            1024: { slidesPerView: 3,   spaceBetween: 24 },
+          },
+        });
+      });
+    </script>
+  </body>
+</html>
