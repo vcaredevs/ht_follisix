@@ -1,16 +1,22 @@
-# React + Vite
+# Follisix by VCare — HTML + Tailwind CSS + plain JavaScript
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+No React, no bundler. Open `index.html` directly, or serve the folder (`npx serve .`) for video/captions over HTTP.
 
-Currently, two official plugins are available:
+```
+index.html          page markup (all sections, modals)
+css/style.css       BUILT stylesheet (Tailwind output) — the one file index.html loads
+css/input.css       Tailwind entry: imports legacy.css + Tailwind layers
+css/legacy.css      the approved Follisix design, unchanged (layout, scroll story, animations)
+js/data.js          all content (products, routine, concerns, FAQ, video chapters, site config)
+js/script.js        all behaviour (scroll story, kit explorer, routine, who, video, FAQ, form)
+assets/ fonts/      images, video, captions, self-hosted fonts
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tailwind
+`npm install` then `npm run build:css` (or `npm run watch:css`) to regenerate `css/style.css`. Brand tokens (obsidian, gold,
+champagne, ivory, display/body/serif fonts) are in `tailwind.config.js`. Preflight is disabled so
+Tailwind never resets the design in `legacy.css`. Add utilities in `index.html` and rebuild.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Go live
+Edit `SITE` in `js/data.js`: `booking.endpoint`, `legal.privacyUrl/termsUrl`, `mode: "production"`.
+Remove `<meta name="robots" content="noindex, nofollow">` from `index.html` when approved.

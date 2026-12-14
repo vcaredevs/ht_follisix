@@ -1,0 +1,7 @@
+/* Tailwind entry. Build:  npm run build:css  →  css/style.css
+   1) legacy.css = the approved Follisix design, byte-for-byte (layout, scroll story, every animation)
+   2) Tailwind base / components / utilities (preflight is OFF in tailwind.config.js, so nothing is reset) */
+@import "./legacy.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
